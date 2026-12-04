@@ -33,6 +33,7 @@ use crate::system;
 
 mod book;
 pub(crate) mod drag;
+mod focus;
 mod folds;
 mod images;
 pub(crate) mod laid;
@@ -48,8 +49,8 @@ mod targets;
 pub(crate) mod toolbar;
 mod viewer;
 mod writing;
+pub(crate) use focus::paragraph_lines;
 pub(crate) use viewer::{DiagramLaid, DiagramTool, DiagramView, MAX_ZOOM, MIN_ZOOM};
-pub(crate) use writing::paragraph_lines;
 
 /// docx、EPUB 包中的图片：Markdown 中引用的地址和图片文件的内容。
 type Media = Vec<(String, Arc<[u8]>)>;

@@ -249,25 +249,6 @@ impl App {
     }
 }
 
-/// 光标 `at`（字符位置）所在的段落：前后到空行为止的首行和末行，各方向最多看
-/// [`PARAGRAPH_LOOK`] 行。
-pub(crate) fn paragraph_lines(rope: &ropey::Rope, at: usize) -> (usize, usize) {
-    let line = rope.char_to_line(at.min(rope.len_chars()));
-    let blank = |l: usize| line_text(rope, l).trim().is_empty();
-    if blank(line) {
-        return (line, line);
-    }
-    let lines = rope.len_lines();
-    let first = (line.saturating_sub(PARAGRAPH_LOOK)..line)
-        .rev()
-        .find(|&l| blank(l))
-        .map_or(line.saturating_sub(PARAGRAPH_LOOK), |l| l + 1);
-    let last = (line + 1..lines.min(line + 1 + PARAGRAPH_LOOK))
-        .find(|&l| blank(l))
-        .map_or((lines - 1).min(line + PARAGRAPH_LOOK), |l| l - 1);
-    (first, last)
-}
-
 impl App {
     /// Markdown 中一次修改增删了行之后，按显示的序号重排改动处有序列表的原文序号，并入这次
     /// 修改的撤销单元。`revision` 是修改之前的版本号。
